@@ -1,0 +1,907 @@
+<<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>花梁-ACG游戏资源站</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            background: url('https://img-baofun.zhhainiao.com/pcwallpaper_ugc_mobile/live/4494281cb273fa9aa9c0035d62e99cf2_preview_mid.jpg') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(18, 22, 40, 0.85);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: rgba(106, 17, 203, 0.9);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            border-bottom: 2px solid #2575fc;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+            height: 50px;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+            color: #ffcc00;
+        }
+        
+        /* 搜索栏样式 - 集成到标题栏 */
+        .header-search {
+            display: flex;
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            height: 50px;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            transition: all 0.3s;
+            height: 44px;
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .search-input:focus {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .search-btn, .home-btn {
+            padding: 0 20px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+        }
+        
+        .search-btn {
+            border-radius: 0 50px 50px 0;
+            width: 60px;
+        }
+        
+        .search-btn:hover, .home-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(38, 117, 252, 0.4);
+        }
+        
+        .home-btn {
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            display: none; /* 默认隐藏返回首页按钮 */
+            border-radius: 50px;
+            margin-left: 10px;
+            width: 44px;
+        }
+        
+        .qq-group {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            white-space: nowrap;
+            height: 44px;
+        }
+        
+        .qq-group:hover {
+            background-color: rgba(255, 204, 0, 0.8);
+            color: #6a11cb;
+            transform: translateY(-2px);
+        }
+        
+        .qq-group i {
+            margin-right: 8px;
+        }
+        
+        /* 游戏网格 */
+        .games-container {
+            padding: 30px 0;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .game-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+        
+        .game-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .game-info {
+            padding: 20px;
+        }
+        
+        .game-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .game-description {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        /* 下载按钮和选项样式 */
+        .download-container {
+            position: relative;
+        }
+        
+        .download-btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(38, 117, 252, 0.3);
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+        
+        .download-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(38, 117, 252, 0.4);
+        }
+        
+        .download-options {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        
+        .download-options.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .download-option {
+            padding: 12px;
+            text-decoration: none;
+            color: #333;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .download-option:last-child {
+            border-bottom: none;
+        }
+        
+        .download-option:hover {
+            background-color: #f8f9fa;
+            color: #6a11cb;
+        }
+        
+        .download-option i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .baidu { color: #2932e1; }
+        .quark { color: #ff4500; }
+        .aliyun { color: #ff6a00; }
+        .other { color: #6a11cb; }
+        
+        /* 搜索结果信息 */
+        .search-info {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        /* 分页 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            margin: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .page-btn.active {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border-color: #6a11cb;
+        }
+        
+        .page-btn:hover:not(.active) {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr); /* 平板端每行显示两个游戏 */
+            }
+            
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            .header-search {
+                order: 3;
+                max-width: 100%;
+                margin: 15px 0 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+            }
+            
+            .logo {
+                justify-content: center;
+                font-size: 1.6rem;
+                height: auto;
+                margin-bottom: 10px;
+            }
+            
+            .header-search {
+                order: 0;
+                margin: 0;
+                height: auto;
+            }
+            
+            .qq-group {
+                justify-content: center;
+                height: 44px;
+                margin-top: 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr); /* 手机端每行显示两个游戏 */
+                gap: 15px; /* 减小间距以适应小屏幕 */
+            }
+            
+            .game-card {
+                max-width: none; /* 移除最大宽度限制 */
+                margin: 0; /* 移除居中设置 */
+            }
+            
+            .game-image {
+                height: 150px; /* 减小图片高度以适应小屏幕 */
+            }
+            
+            .game-info {
+                padding: 15px; /* 减小内边距 */
+            }
+            
+            .game-title {
+                font-size: 1rem; /* 减小标题字体大小 */
+            }
+            
+            .game-description {
+                font-size: 0.8rem; /* 减小描述字体大小 */
+                height: 50px; /* 减小描述高度 */
+            }
+            
+            .header-content {
+                padding: 0 10px;
+            }
+            
+            .search-btn, .home-btn {
+                padding: 0 15px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.7);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(18, 22, 40, 0.7);
+            border-radius: 12px 12px 0 0;
+        }
+        
+        /* 网站介绍 */
+        .intro {
+            text-align: center;
+            margin: 25px 0;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .intro h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #ffcc00;
+        }
+        
+        .intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>花梁-ACG</span>
+                </div>
+                
+                <!-- 搜索栏 - 集成到标题栏 -->
+                <div class="header-search">
+                    <input type="text" id="search-input" class="search-input" placeholder="搜索游戏名称...">
+                    <button id="search-btn" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button id="home-btn" class="home-btn">
+                        <i class="fas fa-home"></i>
+                    </button>
+                </div>
+                
+                <a href="baidu.com" class="qq-group">
+                    <i class="fab fa-qq"></i>
+                    <span>加入QQ群</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 网站介绍 -->
+    <div class="container">
+        <div class="intro">
+            <h2>欢迎来到花梁-ACG游戏世界</h2>
+            <p>我们提供最新最全的ACG游戏资源，所有游戏均提供多种网盘下载链接。加入我们的QQ群，获取最新游戏资讯和更新通知！</p>
+        </div>
+    </div>
+
+    <!-- 游戏内容 -->
+    <div class="container">
+        <div class="games-container">
+            <div class="search-info" id="search-info"></div>
+            <div class="games-grid" id="games-grid">
+                <!-- 游戏卡片将由JavaScript动态生成 -->
+            </div>
+            
+            <!-- 分页 -->
+            <div class="pagination" id="pagination">
+                <!-- 分页按钮将由JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>© 2023 花梁-ACG | 仅供交流学习使用</p>
+        </div>
+    </footer>
+
+    <script>
+        // 模拟游戏数据 - 添加多网盘支持
+        const allGames = [
+            { 
+                id: 1, 
+                title: "【安卓+PC】原神", 
+                description: "开放世界冒险游戏，探索神秘大陆提瓦特", 
+                image: "https://p6.itc.cn/images01/20210714/b31cd53668d24b9fa007eeb2dd4732e1.jpeg", 
+                links: [
+                    { name: "百度网盘", url: "#", type: "baidu" },
+                    { name: "夸克网盘", url: "#", type: "quark" },
+                    { name: "阿里云盘", url: "#", type: "aliyun" }
+                ] 
+            },
+            { 
+                id: 2, 
+                title: "【安卓+PC】崩坏：星穹铁道", 
+                description: "银河冒险之旅，乘坐星穹列车探索宇宙", 
+                image: "https://upload-bbs.mihoyo.com/upload/2022/07/08/276385654/1bf8660ee5c7d8f97f6c805500ed437b_5090371480842217731.png?x-oss-process=image/resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png", 
+                links: [
+                    { name: "百度网盘", url: "#", type: "baidu" },
+                    { name: "阿里云盘", url: "#", type: "aliyun" }
+                ] 
+            },
+            { 
+                id: 3, 
+                title: "【PC】爱丽丝的摇篮", 
+                description: "无语多言", 
+                image: "https://ts3.tc.mm.bing.net/th/id/OIP-C.PTfv6Boe3bQvMS-LjuL0-wAAAA?rs=1&pid=ImgDetMain&o=7&rm=3", 
+                links: [
+                    { name: "百度网盘", url: "#", type: "baidu" },
+                    { name: "夸克网盘", url: "#", type: "quark" }
+                ] 
+            },
+            { 
+                id: 4, 
+                title: "【PC】赛博朋克2077", 
+                description: "玩家将扮演V在夜之城扬名立万", 
+                image: "https://www.chinavid.com/wp-content/uploads/2020/12/16/1608138808-1536x864.jpg", 
+                links: [
+                    { name: "夸克网盘", url: "https://pan.quark.cn/s/d876b587f6d1?pwd=hk2X", type: "quark" },
+                    { name: "百度网盘", url: "#", type: "baidu" }
+                ] 
+            },
+            { 
+                id: 5, 
+                title: "【PC】最终幻想VII", 
+                description: "经典JRPG，克劳德与雪崩组织的冒险故事", 
+                image: "https://ts2.tc.mm.bing.net/th/id/OIP-C.wu7Pih6LJDzYfB4M_Fx-owHaEK?rs=1&pid=ImgDetMain&o=7&rm=3", 
+                links: [
+                    { name: "百度网盘", url: "#", type: "baidu" }
+                ] 
+            },
+            { 
+                id: 6, 
+                title: "【安卓+PC】雌小鬼妹妹", 
+                description: "与雌小鬼妹妹一起生活30天", 
+                image: "https://ts1.tc.mm.bing.net/th/id/OIP-C.PW7kgILByuisncnJmAEiIwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3", 
+                links: [
+                    { name: "百度网盘", url: "#", type: "baidu" },
+                    { name: "夸克网盘", url: "#", type: "quark" },
+                    { name: "阿里云盘", url: "#", type: "aliyun" },
+                    { name: "其他网盘", url: "#", type: "other" }
+                ] 
+            },
+            { 
+                id: 7, 
+                title: "【PC】精灵宝可梦", 
+                description: "收集、训练宝可梦，成为宝可梦大师", 
+                image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", 
+                links: [
+                    { name: "百度网盘", url: "#", type: "baidu" },
+                    { name: "夸克网盘", url: "#", type: "quark" }
+                ] 
+            },
+            { 
+                id: 8, 
+                title: "【PC】尼尔：机械纪元", 
+                description: "后末日世界，人造人与机器人的哲学冒险", 
+                image: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", 
+                links: [
+                    { name: "百度网盘", url: "#", type: "baidu" }
+                ] 
+            },
+            { 
+                id: 9, 
+                title: "【PC】鬼泣5", 
+                description: "华丽动作游戏，恶魔猎人但丁的再次归来", 
+                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", 
+                links: [
+                    { name: "百度网盘", url: "#", type: "baidu" },
+                    { name: "阿里云盘", url: "#", type: "aliyun" }
+                ] 
+            },
+            { 
+                id: 10, 
+                title: "【PC】空洞骑士", 
+                description: "手绘风格的类银河战士恶魔城游戏", 
+                image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", 
+                links: [
+                    { name: "百度网盘", url: "#", type: "baidu" },
+                    { name: "夸克网盘", url: "#", type: "quark" }
+                ] 
+            },
+            { 
+                id: 11, 
+                title: "【PC】只狼：影逝二度", 
+                description: "忍者题材动作游戏，体验刀光剑影的死斗", 
+                image: "#", 
+                links: [
+                    { name: "百度网盘", url: "#", type: "baidu" }
+                ] 
+            },
+            { 
+                id: 12, 
+                title: "【PC】巫师3：狂猎", 
+                description: "猎魔人杰洛特的史诗冒险，寻找希里的旅程", 
+                image: "#", 
+                links: [
+                    { name: "百度网盘", url: "#", type: "baidu" },
+                    { name: "阿里云盘", url: "#", type: "aliyun" }
+                ] 
+            },
+            { 
+                id: 13, 
+                title: "【JavaPC】我的世界", 
+                description: "一款沙盒冒险类游戏", 
+                image: "#", 
+                links: [
+                    { name: "百度网盘", url: "#", type: "baidu" },
+                    { name: "夸克网盘", url: "#", type: "quark" }
+                ] 
+            }
+        ];
+
+        // 当前显示的游戏列表
+        let currentGames = [...allGames];
+        let isSearching = false;
+        let currentSearchTerm = "";
+
+        // 分页相关变量
+        const gamesPerPageDesktop = 9; // 电脑每页9个游戏（3×3）
+        const gamesPerPageMobile = 6;  // 手机每页6个游戏（3×2）
+        let currentPage = 1;
+        let gamesPerPage = window.innerWidth >= 992 ? gamesPerPageDesktop : gamesPerPageMobile;
+
+        // 初始化函数
+        function init() {
+            updateGamesPerPage();
+            renderGames();
+            renderPagination();
+            
+            // 监听窗口大小变化
+            window.addEventListener('resize', handleResize);
+            
+            // 添加搜索事件监听
+            document.getElementById('search-btn').addEventListener('click', handleSearch);
+            document.getElementById('home-btn').addEventListener('click', goHome);
+            
+            // 添加回车键搜索功能
+            document.getElementById('search-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleSearch();
+                }
+            });
+            
+            // 点击页面其他地方关闭所有下载选项
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.download-container')) {
+                    closeAllDownloadOptions();
+                }
+            });
+        }
+
+        // 关闭所有下载选项
+        function closeAllDownloadOptions() {
+            const allOptions = document.querySelectorAll('.download-options');
+            allOptions.forEach(option => {
+                option.classList.remove('show');
+            });
+        }
+
+        // 搜索处理函数
+        function handleSearch() {
+            const searchTerm = document.getElementById('search-input').value.trim().toLowerCase();
+            currentSearchTerm = searchTerm;
+            
+            if (searchTerm === '') {
+                goHome();
+                return;
+            }
+            
+            // 过滤游戏
+            currentGames = allGames.filter(game => 
+                game.title.toLowerCase().includes(searchTerm) || 
+                game.description.toLowerCase().includes(searchTerm)
+            );
+            
+            isSearching = true;
+            currentPage = 1;
+            
+            // 显示返回首页按钮
+            document.getElementById('home-btn').style.display = 'flex';
+            
+            renderGames();
+            renderPagination();
+            updateSearchInfo();
+        }
+
+        // 返回首页函数
+        function goHome() {
+            currentGames = [...allGames];
+            isSearching = false;
+            currentSearchTerm = "";
+            document.getElementById('search-input').value = "";
+            currentPage = 1;
+            
+            // 隐藏返回首页按钮
+            document.getElementById('home-btn').style.display = 'none';
+            
+            renderGames();
+            renderPagination();
+            updateSearchInfo();
+        }
+
+        // 更新搜索信息显示
+        function updateSearchInfo() {
+            const searchInfo = document.getElementById('search-info');
+            
+            if (isSearching) {
+                if (currentGames.length > 0) {
+                    searchInfo.innerHTML = `找到 ${currentGames.length} 个与 "<span style="color: #ffcc00;">${currentSearchTerm}</span>" 相关的游戏`;
+                } else {
+                    searchInfo.innerHTML = `没有找到与 "<span style="color: #ffcc00;">${currentSearchTerm}</span>" 相关的游戏，<a href="javascript:void(0)" onclick="goHome()" style="color: #6a11cb; text-decoration: underline;">返回首页</a>`;
+                }
+            } else {
+                searchInfo.innerHTML = '';
+            }
+        }
+
+        // 更新每页游戏数量
+        function updateGamesPerPage() {
+            gamesPerPage = window.innerWidth >= 992 ? gamesPerPageDesktop : gamesPerPageMobile;
+        }
+
+        // 处理窗口大小变化
+        function handleResize() {
+            const oldGamesPerPage = gamesPerPage;
+            updateGamesPerPage();
+            
+            // 如果每页游戏数量发生变化，重新渲染
+            if (oldGamesPerPage !== gamesPerPage) {
+                currentPage = 1; // 重置到第一页
+                renderGames();
+                renderPagination();
+            }
+        }
+
+        // 渲染游戏卡片
+        function renderGames() {
+            const gamesGrid = document.getElementById('games-grid');
+            gamesGrid.innerHTML = '';
+            
+            const startIndex = (currentPage - 1) * gamesPerPage;
+            const endIndex = startIndex + gamesPerPage;
+            const gamesToShow = currentGames.slice(startIndex, endIndex);
+            
+            if (gamesToShow.length === 0) {
+                gamesGrid.innerHTML = '<div class="no-games" style="grid-column: 1 / -1; text-align: center; color: white; padding: 40px; font-size: 1.2rem;">没有找到相关游戏</div>';
+                return;
+            }
+            
+            gamesToShow.forEach(game => {
+                const gameCard = document.createElement('div');
+                gameCard.className = 'game-card';
+                
+                // 生成网盘选项HTML
+                let optionsHTML = '';
+                game.links.forEach(link => {
+                    optionsHTML += `
+                        <a href="${link.url}" class="download-option ${link.type}" target="_blank">
+                            <i class="fas ${getIconForType(link.type)}"></i>
+                            ${link.name}
+                        </a>
+                    `;
+                });
+                
+                gameCard.innerHTML = `
+                    <img src="${game.image}" alt="${game.title}" class="game-image" onerror="this.src='https://via.placeholder.com/300x200?text=游戏图片'">
+                    <div class="game-info">
+                        <h3 class="game-title">${game.title}</h3>
+                        <p class="game-description">${game.description}</p>
+                        <div class="download-container">
+                            <button class="download-btn">下载</button>
+                            <div class="download-options">
+                                ${optionsHTML}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                gamesGrid.appendChild(gameCard);
+            });
+            
+            // 添加下载按钮点击事件
+            const downloadButtons = document.querySelectorAll('.download-btn');
+            downloadButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const options = this.nextElementSibling;
+                    const isShowing = options.classList.contains('show');
+                    
+                    // 先关闭所有选项
+                    closeAllDownloadOptions();
+                    
+                    // 如果当前选项未显示，则显示它
+                    if (!isShowing) {
+                        options.classList.add('show');
+                    }
+                });
+            });
+        }
+
+        // 根据网盘类型获取图标
+        function getIconForType(type) {
+            switch(type) {
+                case 'baidu': return 'fa-cloud';
+                case 'quark': return 'fa-download';
+                case 'aliyun': return 'fa-database';
+                default: return 'fa-external-link-alt';
+            }
+        }
+
+        // 渲染分页按钮
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            const totalPages = Math.ceil(currentGames.length / gamesPerPage);
+            
+            if (totalPages <= 1) {
+                return;
+            }
+            
+            // 添加上一页按钮
+            const prevBtn = document.createElement('div');
+            prevBtn.className = 'page-btn';
+            prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderGames();
+                    renderPagination();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+            pagination.appendChild(prevBtn);
+            
+            // 添加页码按钮
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('div');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    renderGames();
+                    renderPagination();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                pagination.appendChild(pageBtn);
+            }
+            
+            // 添加下一页按钮
+            const nextBtn = document.createElement('div');
+            nextBtn.className = 'page-btn';
+            nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderGames();
+                    renderPagination();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+            pagination.appendChild(nextBtn);
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
